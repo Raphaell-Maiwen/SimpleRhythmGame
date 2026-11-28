@@ -1,5 +1,9 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices.ComTypes;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 public class Parameters: ScriptableObject
@@ -25,6 +29,18 @@ public class Parameters: ScriptableObject
     public int numberOfNotes;
     public int numberOfPlayers;
 
+    private string _currentRaceDurationPreset;
+    
+    [SerializeField] private SerializedDictionary<string, int> _raceDurationPresets = new SerializedDictionary<string, int>();
+
+    private void Awake()
+    {
+        if (string.IsNullOrEmpty(_currentRaceDurationPreset))
+        {
+            _currentRaceDurationPreset = _raceDurationPresets.Keys.First();
+        }
+    }
+
     public void SetPlayerSoundSet(int player, int value)
     {
         //Or find name? So it's less prone to errors?
@@ -39,6 +55,17 @@ public class Parameters: ScriptableObject
             player2SoundsSet = value == 0 ? _soundSetsSO.DefaultSoundSet.soundSetName : _soundSetsSO.SoundSetsPool[value - 1].soundSetName;
             _player2SoundSetValue = value;
         }
+    }
+
+    public void SetRaceDuration(string preset)
+    {
+        numberOfNotes =  _raceDurationPresets[preset];
+    }
+
+    public string GetCurrentRaceDuration()
+    {
+        if (string.IsNullOrEmpty(_currentRaceDurationPreset)) return _raceDurationPresets.Keys.First();
+        else return _currentRaceDurationPreset;
     }
 }
 
