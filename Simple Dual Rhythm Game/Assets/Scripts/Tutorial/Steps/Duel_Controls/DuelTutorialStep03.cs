@@ -18,7 +18,7 @@ public class DuelTutorialStep03 : TutorialStep
 
     private void OnDisable()
     {
-        throw new NotImplementedException();
+        //
     }
 
     private void FirstTick()

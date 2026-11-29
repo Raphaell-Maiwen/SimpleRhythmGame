@@ -39,6 +39,7 @@ public class RiffManager : MonoBehaviour
         OnNotePlayed -= PlayNoteSound;
     }
 
+    //Have events for notes succeeded
     public void PlayNote(int noteIndex, int playerIndex, int currentPlayerIndex)
     {
         if (playerIndex != currentPlayerIndex) return;

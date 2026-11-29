@@ -9,7 +9,7 @@ public class DuelMode : GameLoop
     [SerializeField] private Parameters _parameters;
     [SerializeField] private PartUI UIScript;
     [SerializeField] private Metronome _metronome;
-    public Metronome Metronome => _metronome;
+    [SerializeField] private MetronomeEventChannel _metronomeEventChannel;
     [SerializeField] private DuelManager _gameManager;
     [SerializeField] private PlayersManager playersScript;
     [SerializeField] private List<GameState> statesSeries = new List<GameState>();
@@ -35,8 +35,8 @@ public class DuelMode : GameLoop
         _riffManager.OnNotePlayed -= UIScript.DrawNewNote;
         
         _metronome.OnNextPhase -= _riffManager.GameStateChanged;
-        _metronome.OnFirstTick -= FirstTick;
-        _metronome.OnTick -= Tick;
+        _metronomeEventChannel.OnFirstTick -= FirstTick;
+        _metronomeEventChannel.OnTick -= Tick;
         _metronome.OnNewBar -= NewBar;
         _metronome.OnTempoChanged -= ChangeTempo;
 
@@ -49,8 +49,8 @@ public class DuelMode : GameLoop
     private void SetUpMetronome()
     {
         _metronome.OnNextPhase += _riffManager.GameStateChanged;
-        _metronome.OnFirstTick += FirstTick;
-        _metronome.OnTick += Tick;
+        _metronomeEventChannel.OnFirstTick += FirstTick;
+        _metronomeEventChannel.OnTick += Tick;
         _metronome.OnNewBar += NewBar;
         _metronome.OnTempoChanged += ChangeTempo;
 
@@ -82,7 +82,7 @@ public class DuelMode : GameLoop
     }
 
     
-
+    //Move to metronome event channel pouet?
     private void Tick(int beat)
     {
         if (PhasesManager.CurrentState == GameState.Silence)
@@ -94,7 +94,6 @@ public class DuelMode : GameLoop
     private void FirstTick()
     {
         AudioManager.Instance.PlayBeat();
-        UIScript.FirstTick();
     }
 
     private void NewBar()

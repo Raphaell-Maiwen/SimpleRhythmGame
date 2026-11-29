@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -8,7 +9,7 @@ using static Metronome;
 
 public class PartUI : MonoBehaviour
 {
-    //Variable for 1 player mode?
+    [SerializeField] private MetronomeEventChannel _metronomeEventChannel;
     
     [SerializeField] private Camera _camera;
     [SerializeField] private float[] _orthographicSizeArray;
@@ -82,8 +83,27 @@ public class PartUI : MonoBehaviour
 
         if (_parameters.numberOfPlayers > 1)
         {
-            _playersManager.OnCurrentPlayerChanged.AddListener(ChangeBarsColor);
+            if (_playersManager)
+            {
+                _playersManager.OnCurrentPlayerChanged.AddListener(ChangeBarsColor);
+            }
+            else
+            {
+                Debug.LogError("Players manager is not set");
+            }
         }
+
+        _metronomeEventChannel.OnFirstTick += FirstTick;
+    }
+
+    private void OnDestroy()
+    {
+        if (_playersManager)
+        {
+            _playersManager.OnCurrentPlayerChanged.RemoveListener(ChangeBarsColor);
+        }
+
+        _metronomeEventChannel.OnFirstTick -= FirstTick;
     }
 
     public void SetUp(float bpm, float beatPerBar, UnityAction<NoteIcon> AddTrackedNote, UnityAction<NoteIcon> RemoveTrackedNote) {
@@ -188,10 +208,9 @@ public class PartUI : MonoBehaviour
 
     public void FirstTick()
     {
+        Debug.Log("First Tick");
         firstTick = true;
-        
     }
-
 
     public void UpdateCountdown(int metronomeCounter)
     {

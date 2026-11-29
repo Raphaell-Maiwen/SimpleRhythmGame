@@ -65,7 +65,7 @@ public class DuelRiffManager : RiffManager
         
         //A generic "phase changed" event
 
-        if (_duelMode.IsGameEnded) 
+        if (_duelMode && _duelMode.IsGameEnded) 
         {
             return;
         }

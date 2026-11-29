@@ -8,6 +8,9 @@ public class MetronomeEventChannel : ScriptableObject
 {
     private Metronome _metronome;
     public Metronome Metronome => _metronome;
+
+    public Action OnFirstTick;
+    public Action<int> OnTick;
     
     public void RegisterMetronome(Metronome metronome)
     {
@@ -18,5 +21,15 @@ public class MetronomeEventChannel : ScriptableObject
     public void OnStartTutorial(TutorialStepsManager stepsManager, Action firstTick)
     {
         _metronome.TutorialStartGame(stepsManager, firstTick);
+    }
+
+    public void FirstTick()
+    {
+        
+    }
+
+    public void Tick(int tickCounter)
+    {
+        OnTick?.Invoke(tickCounter);
     }
 }

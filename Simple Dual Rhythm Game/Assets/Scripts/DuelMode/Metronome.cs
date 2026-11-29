@@ -34,8 +34,7 @@ public class Metronome : MonoBehaviour
     bool firstTick;
 
     public Action<int,int> OnTempoChanged;
-    public Action OnFirstTick;
-    public Action<int> OnTick;
+    //public Action OnFirstTick;
     public Action OnNextPhase;
     public Action OnNewBar;
 
@@ -75,7 +74,7 @@ public class Metronome : MonoBehaviour
         AudioManager.Instance.SetBeatSpeed(bpm);
         enabled = true;
         
-        OnFirstTick += onfirstTick;
+        _metronomeEventChannel.OnFirstTick += onfirstTick;
         
         _pauseChannel._onGamePausedOrUnpaused.AddListener(OnGamePaused);
     }
@@ -111,7 +110,7 @@ public class Metronome : MonoBehaviour
         //Add logs here
         if (firstTick) {
             firstTick = false;
-            OnFirstTick?.Invoke();
+            _metronomeEventChannel.OnFirstTick?.Invoke();
         }
 
         //Check if we're at the beginning of a new bar
@@ -125,7 +124,8 @@ public class Metronome : MonoBehaviour
             OnNextPhase?.Invoke();
         }
 
-        OnTick?.Invoke(metronomeCounter % beatPerBar);
+        _metronomeEventChannel.Tick(metronomeCounter % beatPerBar);
+        //OnTick?.Invoke(metronomeCounter % beatPerBar);
 
         //TODO: Reset counter at 0 instead??
         metronomeCounter++;
