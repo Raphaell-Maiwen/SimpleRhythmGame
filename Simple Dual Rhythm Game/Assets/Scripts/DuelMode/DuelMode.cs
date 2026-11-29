@@ -34,13 +34,11 @@ public class DuelMode : GameLoop
     {
         _riffManager.OnNotePlayed -= UIScript.DrawNewNote;
         
-        _metronome.OnNextPhase -= _riffManager.GameStateChanged;
+        _metronomeEventChannel.OnNextPhase -= _riffManager.GameStateChanged;
         _metronomeEventChannel.OnFirstTick -= FirstTick;
         _metronomeEventChannel.OnTick -= Tick;
-        _metronome.OnNewBar -= NewBar;
-        _metronome.OnTempoChanged -= ChangeTempo;
-
-        _metronome.OnNewBar -= UIScript.NewBar;
+        _metronomeEventChannel.OnNewBar -= NewBar;
+        _metronomeEventChannel.OnTempoChanged -= ChangeTempo;
         
         PhasesManager.OnAllPhasesCycledThrough -= UIScript.EraseAllNotes;
         PhasesManager.OnAllPhasesCycledThrough -= _gameManager.AddRiff;
@@ -48,19 +46,19 @@ public class DuelMode : GameLoop
 
     private void SetUpMetronome()
     {
-        _metronome.OnNextPhase += _riffManager.GameStateChanged;
+        _metronomeEventChannel.OnNextPhase += _riffManager.GameStateChanged;
         _metronomeEventChannel.OnFirstTick += FirstTick;
         _metronomeEventChannel.OnTick += Tick;
-        _metronome.OnNewBar += NewBar;
-        _metronome.OnTempoChanged += ChangeTempo;
-
-        _metronome.OnNewBar += UIScript.NewBar;
+        _metronomeEventChannel.OnNewBar += NewBar;
+        _metronomeEventChannel.OnTempoChanged += ChangeTempo;
         //_metronome.OnNextPhase += UIScript.SetNextBar;
     }
 
     private void SetUpPhasesManager()
     {
-        _phasesManager = _metronome.SpawnPhasesManager(statesSeries);
+        //Do an InitPhasesManager
+        
+        _metronome.SpawnPhasesManager(statesSeries);
         PhasesManager.OnAllPhasesCycledThrough += UIScript.EraseAllNotes;
         PhasesManager.OnAllPhasesCycledThrough += _gameManager.AddRiff;
     }
@@ -98,8 +96,7 @@ public class DuelMode : GameLoop
 
     private void NewBar()
     {
-        PhasesManager.ChangeState(PhasesManager.CurrentStateIndex + 1);
-        PhasesManager.ChangeNextState(PhasesManager.NextStateIndex + 1);
+        //Nothing!
     }
 
     //Double-check that this doesn't interact with regular pause

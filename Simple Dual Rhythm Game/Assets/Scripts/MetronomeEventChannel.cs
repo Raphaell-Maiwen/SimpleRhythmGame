@@ -11,10 +11,12 @@ public class MetronomeEventChannel : ScriptableObject
 
     public Action OnFirstTick;
     public Action<int> OnTick;
+    public Action OnNextPhase;
+    public Action OnNewBar;
+    public Action<int,int> OnTempoChanged;
     
     public void RegisterMetronome(Metronome metronome)
     {
-        Debug.Log("RegisterMetronome");
         _metronome = metronome;
     }
 
@@ -25,11 +27,19 @@ public class MetronomeEventChannel : ScriptableObject
 
     public void FirstTick()
     {
-        
+        OnFirstTick?.Invoke();
     }
 
     public void Tick(int tickCounter)
     {
         OnTick?.Invoke(tickCounter);
+    }
+
+    public void NewBar()
+    {
+        PhasesManager.ChangeState(PhasesManager.CurrentStateIndex + 1);
+        PhasesManager.ChangeNextState(PhasesManager.NextStateIndex + 1);
+        
+        OnNewBar?.Invoke();
     }
 }

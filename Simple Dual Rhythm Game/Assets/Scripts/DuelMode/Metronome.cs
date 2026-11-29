@@ -33,11 +33,6 @@ public class Metronome : MonoBehaviour
 
     bool firstTick;
 
-    public Action<int,int> OnTempoChanged;
-    //public Action OnFirstTick;
-    public Action OnNextPhase;
-    public Action OnNewBar;
-
     private void Awake() 
     {
         enabled = false;
@@ -86,11 +81,11 @@ public class Metronome : MonoBehaviour
         metronomeCounter = 0;
     }
 
-    public PhasesManager SpawnPhasesManager(List<GameState> states)
+    public void SpawnPhasesManager(List<GameState> states)
     {
+        //Instead of add: try get
         PhasesManager phasesManager = gameObject.AddComponent<PhasesManager>();
         phasesManager.Init(states, this);
-        return  phasesManager;
     }
 
     public void ChangeTempo()
@@ -101,7 +96,7 @@ public class Metronome : MonoBehaviour
         mod = 0;
         initialTime = Time.time;
         
-        OnTempoChanged?.Invoke(bpm, beatPerBar);
+        _metronomeEventChannel.OnTempoChanged?.Invoke(bpm, beatPerBar);
         AudioManager.Instance.SetBeatSpeed(bpm);
     }
 
@@ -110,18 +105,18 @@ public class Metronome : MonoBehaviour
         //Add logs here
         if (firstTick) {
             firstTick = false;
-            _metronomeEventChannel.OnFirstTick?.Invoke();
+            _metronomeEventChannel.FirstTick();
         }
 
         //Check if we're at the beginning of a new bar
         if (metronomeCounter % beatPerBar == 0 && _gameLoop.GetEntryGatePosition())
         {
-            OnNewBar?.Invoke();
+            _metronomeEventChannel.NewBar();
         }
         //Check if we're at the beginning of a new cycle
         else if (metronomeCounter % (beatPerBar * bars + beatPerBar) == 0)
         {
-            OnNextPhase?.Invoke();
+            _metronomeEventChannel.OnNextPhase?.Invoke();
         }
 
         _metronomeEventChannel.Tick(metronomeCounter % beatPerBar);

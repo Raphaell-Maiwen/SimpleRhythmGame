@@ -24,7 +24,6 @@ public class DuelTutorialStep03 : TutorialStep
     private void FirstTick()
     {
         AudioManager.Instance.PlayBeat();
-        //UIScript.FirstTick();
     }
 
     public override void ProcessEvent(EventType eventType, int code = -1)

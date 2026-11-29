@@ -104,6 +104,7 @@ public class PartUI : MonoBehaviour
         }
 
         _metronomeEventChannel.OnFirstTick -= FirstTick;
+        _metronomeEventChannel.OnNewBar -= NewBar;
     }
 
     public void SetUp(float bpm, float beatPerBar, UnityAction<NoteIcon> AddTrackedNote, UnityAction<NoteIcon> RemoveTrackedNote) {
@@ -134,6 +135,8 @@ public class PartUI : MonoBehaviour
             newTracker.GetComponent<Tracker>().OnNoteTriggerEnter.AddListener(AddTrackedNote);
             newTracker.GetComponent<Tracker>().OnNoteTriggerExit.AddListener(RemoveTrackedNote);
         }
+        
+        _metronomeEventChannel.OnNewBar += NewBar;
     }
 
     public void ChangeNextStateMessage(GameState nextState, bool playAgain)
@@ -208,7 +211,6 @@ public class PartUI : MonoBehaviour
 
     public void FirstTick()
     {
-        Debug.Log("First Tick");
         firstTick = true;
     }
 
