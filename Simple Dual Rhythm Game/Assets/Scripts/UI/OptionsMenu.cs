@@ -73,6 +73,16 @@ public class OptionsMenu : MonoBehaviour
         _parameters.SetPlayerSoundSet(1, _player2SoundsSetDropdown.value);
     }
 
+    void Player1LeftHandedValueChanged()
+    {
+        //_parameters.SetPlayerLeftHand(0, _player1SoundsSetDropdown.value);
+    }
+    
+    void Player2LeftHandedValueChanged()
+    {
+        //_parameters.SetPlayerLeftHand(0, _player1SoundsSetDropdown.value);
+    }
+
     void FKeysOnToggled() 
     {
         _parameters.fKeysOn = _FKeysOnToggle.isOn;

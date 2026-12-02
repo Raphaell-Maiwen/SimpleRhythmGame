@@ -7,6 +7,8 @@ public class RiffManager : MonoBehaviour
 {
     //Access GameLoop here, and DuelMode in DuelRiffManager ish
     
+    [SerializeField] protected RiffEventChannel _riffEventChannel;
+    
     protected PlayersManager _playersManager;
     //To remove?
     protected PartUI UIScript;

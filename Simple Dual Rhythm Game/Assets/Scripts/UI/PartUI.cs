@@ -94,6 +94,7 @@ public class PartUI : MonoBehaviour
         }
 
         _metronomeEventChannel.OnFirstTick += FirstTick;
+        _metronomeEventChannel.OnStartTutorial += SetUp;
     }
 
     private void OnDestroy()
@@ -105,6 +106,8 @@ public class PartUI : MonoBehaviour
 
         _metronomeEventChannel.OnFirstTick -= FirstTick;
         _metronomeEventChannel.OnNewBar -= NewBar;
+        _metronomeEventChannel.OnStartTutorial -= SetUp;
+        PhasesManager.OnAllPhasesCycledThrough -= EraseAllNotes;
     }
 
     public void SetUp(float bpm, float beatPerBar, UnityAction<NoteIcon> AddTrackedNote, UnityAction<NoteIcon> RemoveTrackedNote) {
@@ -137,6 +140,7 @@ public class PartUI : MonoBehaviour
         }
         
         _metronomeEventChannel.OnNewBar += NewBar;
+        PhasesManager.OnAllPhasesCycledThrough += EraseAllNotes;
     }
 
     public void ChangeNextStateMessage(GameState nextState, bool playAgain)

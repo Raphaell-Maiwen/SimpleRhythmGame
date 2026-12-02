@@ -34,12 +34,14 @@ public class PlayersManager : MonoBehaviour
     public class Player {
         public int points;
         public Text scoreUI;
+        public bool leftHanded;
 
         public int index;
 
-        public Player(Text UI, int i) {
+        public Player(Text UI, int i, bool isLeftHanded) {
             scoreUI = UI;
             index = i;
+            leftHanded = isLeftHanded;
         }
     }
 
@@ -54,8 +56,8 @@ public class PlayersManager : MonoBehaviour
 
     void StartGame()
     {
-        player1 = new Player(score1, 0);
-        player2 = new Player(score2, 1);
+        player1 = new Player(score1, 0, _parameters._player1LeftHanded);
+        player2 = new Player(score2, 1, _parameters._player2LeftHanded);
         _currentPlayer = player1;
         OnCurrentPlayerChanged?.Invoke();
 
@@ -93,7 +95,7 @@ public class PlayersManager : MonoBehaviour
         }
     }
 
-    public void changeCurrentPlayer() {
+    public void ChangeCurrentPlayer() {
         if (_currentPlayer.Equals(player1)) {
             _currentPlayer = player2;
         }
@@ -102,7 +104,18 @@ public class PlayersManager : MonoBehaviour
         }
         OnCurrentPlayerChanged?.Invoke();
     }
-    
+
+    public bool IsPlayerLeftHanded(int player)
+    {
+        if (player == 0)
+        {
+            return player1.leftHanded;
+        }
+        else
+        {
+            return player2.leftHanded;
+        }
+    }
 
     public void MakePoints(int points) {
         _currentPlayer.points += points;

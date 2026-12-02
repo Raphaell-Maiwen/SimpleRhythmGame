@@ -24,6 +24,9 @@ public class Parameters: ScriptableObject
     public int _player1SoundSetValue;
     public int _player2SoundSetValue;
 
+    public bool _player1LeftHanded;
+    public bool _player2LeftHanded;
+
     //For Race Mode
     //Enum short medium long?
     public int numberOfNotes;
@@ -54,6 +57,18 @@ public class Parameters: ScriptableObject
         {
             player2SoundsSet = value == 0 ? _soundSetsSO.DefaultSoundSet.soundSetName : _soundSetsSO.SoundSetsPool[value - 1].soundSetName;
             _player2SoundSetValue = value;
+        }
+    }
+
+    public void SetPlayerLeftHand(int player, bool value)
+    {
+        if (player == 0)
+        {
+            _player1LeftHanded = value;
+        }
+        else
+        {
+            _player2LeftHanded = value;
         }
     }
 

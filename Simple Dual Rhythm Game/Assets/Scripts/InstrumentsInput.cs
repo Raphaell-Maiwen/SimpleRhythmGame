@@ -235,17 +235,60 @@ public class InstrumentsInput : MonoBehaviour
         }
         else if (!fKeysOn)
         {
-            //TODO: Expand to 53
-            if (key > 48 && key < 53)
+            //If right-handed
+            //Way to not make that check everytime?
+            if (!_playersManager.IsPlayerLeftHanded(player))
             {
-                keytarChord[player][key % 49] = pressed;
-                if (pressed)
+                //TODO: Expand to 53
+                if (key > 48 && key < 53)
                 {
-                    OnFretPressed?.Invoke(key % 49, player);
+                    keytarChord[player][key % 49] = pressed;
+                    if (pressed)
+                    {
+                        OnFretPressed?.Invoke(key % 49, player);
+                    }
+                    else
+                    {
+                        OnFretReleased?.Invoke(key % 49, player);
+                    }
                 }
-                else
+            }
+            else
+            {
+                bool isFretKey = false;
+                int fretCode = -1;
+                
+                switch (key)
                 {
-                    OnFretReleased?.Invoke(key % 49, player);
+                    case 90:
+                        isFretKey = true;
+                        fretCode = 0;
+                        break;
+                    case 88:
+                        isFretKey = true;
+                        fretCode = 1;
+                        break;
+                    case 67:
+                        isFretKey = true;
+                        fretCode = 2;
+                        break;
+                    case 86:
+                        isFretKey = true;
+                        fretCode = 3;
+                        break;
+                }
+
+                if (isFretKey)
+                {
+                    keytarChord[player][fretCode] = pressed;
+                    if (pressed)
+                    {
+                        OnFretPressed?.Invoke(fretCode, player);
+                    }
+                    else
+                    {
+                        OnFretReleased?.Invoke(fretCode, player);
+                    }
                 }
             }
         }

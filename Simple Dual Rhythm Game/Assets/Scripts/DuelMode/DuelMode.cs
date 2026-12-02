@@ -40,7 +40,6 @@ public class DuelMode : GameLoop
         _metronomeEventChannel.OnNewBar -= NewBar;
         _metronomeEventChannel.OnTempoChanged -= ChangeTempo;
         
-        PhasesManager.OnAllPhasesCycledThrough -= UIScript.EraseAllNotes;
         PhasesManager.OnAllPhasesCycledThrough -= _gameManager.AddRiff;
     }
 
@@ -56,10 +55,7 @@ public class DuelMode : GameLoop
 
     private void SetUpPhasesManager()
     {
-        //Do an InitPhasesManager
-        
-        _metronome.SpawnPhasesManager(statesSeries);
-        PhasesManager.OnAllPhasesCycledThrough += UIScript.EraseAllNotes;
+        _metronome.InitPhasesManager(statesSeries);
         PhasesManager.OnAllPhasesCycledThrough += _gameManager.AddRiff;
     }
     

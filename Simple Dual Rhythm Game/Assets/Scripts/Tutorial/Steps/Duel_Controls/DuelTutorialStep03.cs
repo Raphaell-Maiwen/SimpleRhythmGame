@@ -6,14 +6,18 @@ using UnityEngine;
 public class DuelTutorialStep03 : TutorialStep
 {
     [SerializeField] private MetronomeEventChannel _metronomeEventChannel;
-    //An event channel to talk to the part ui?
+    [SerializeField] private List<GameState> statesSeries = new List<GameState>();
     
     private bool _playedANote;
 
     public override void Start()
     {
         base.Start();
-        _metronomeEventChannel.OnStartTutorial(_stepsManager, FirstTick);
+        _metronomeEventChannel.StartTutorial(_stepsManager, FirstTick);
+        
+        PhasesManager.Init(statesSeries, _metronomeEventChannel.Metronome);
+        //An event to call setup from partUI???
+        
     }
 
     private void OnDisable()

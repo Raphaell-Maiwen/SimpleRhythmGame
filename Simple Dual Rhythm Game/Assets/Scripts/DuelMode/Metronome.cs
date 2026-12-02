@@ -81,11 +81,9 @@ public class Metronome : MonoBehaviour
         metronomeCounter = 0;
     }
 
-    public void SpawnPhasesManager(List<GameState> states)
+    public void InitPhasesManager(List<GameState> states)
     {
-        //Instead of add: try get
-        PhasesManager phasesManager = gameObject.AddComponent<PhasesManager>();
-        phasesManager.Init(states, this);
+        PhasesManager.Init(states, this);
     }
 
     public void ChangeTempo()

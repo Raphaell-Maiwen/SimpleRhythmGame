@@ -15,7 +15,7 @@ public class PhasesManager: MonoBehaviour
 
     public static Action OnAllPhasesCycledThrough;
 
-    public void Init(List<GameState> states, Metronome metronome)
+    public static void Init(List<GameState> states, Metronome metronome)
     {
         statesSeries = states;
         
@@ -32,7 +32,7 @@ public class PhasesManager: MonoBehaviour
         if (CurrentStateIndex == statesSeries.Count)
         {
             CurrentStateIndex = 0;
-            //REgister event for tutorial here
+            //Register event for tutorial here
             OnAllPhasesCycledThrough?.Invoke();
         }
 

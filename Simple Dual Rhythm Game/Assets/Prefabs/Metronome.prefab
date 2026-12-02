@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6642081752224650844}
   - component: {fileID: 6642081752224650847}
+  - component: {fileID: 4534548679578147786}
   m_Layer: 0
   m_Name: Metronome
   m_TagString: Untagged
@@ -58,3 +59,15 @@ MonoBehaviour:
   strongTick: 1
   weakTick: 0.071
   playersScript: {fileID: 0}
+--- !u!114 &4534548679578147786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6642081752224650846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c71a6bc202ad6b41835f1a3699472c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

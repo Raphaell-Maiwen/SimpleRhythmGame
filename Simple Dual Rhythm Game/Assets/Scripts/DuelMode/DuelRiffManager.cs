@@ -53,7 +53,7 @@ public class DuelRiffManager : RiffManager
         //Reset the riff if we're recording again, change player if it's a silence...
         //TODO: How to take the error margin into account?
         if (PhasesManager.CurrentState == GameState.ChangePlayer) {
-            _playersManager.changeCurrentPlayer();
+            _playersManager.ChangeCurrentPlayer();
             PhasesManager.ChangeState(PhasesManager.CurrentStateIndex + 1);
         }
         if (PhasesManager.NextState == GameState.Recording) {
