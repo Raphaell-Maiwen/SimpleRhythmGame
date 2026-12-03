@@ -30,6 +30,7 @@ public class PlayersManager : MonoBehaviour
 
     [SerializeField] private GameManager _gameManager;
     [SerializeField] private PauseChannel _pauseChannel;
+    [SerializeField] private RiffEventChannel _riffEventChannel;
 
     public class Player {
         public int points;
@@ -82,12 +83,7 @@ public class PlayersManager : MonoBehaviour
     public void ProcessInput(int playerIndex, int note) {
         //Replace by events? Something?
         if (note == -1) {
-            DuelMode duelMode = _gameLoopScript as DuelMode;
-
-            if (duelMode != null)
-            {
-                duelMode.OnRPressed(playerIndex, _currentPlayer.index);
-            }
+            _riffEventChannel.RPressed(playerIndex, _currentPlayer.index);
         }
         else if(!_pauseChannel.IsPaused)
         {

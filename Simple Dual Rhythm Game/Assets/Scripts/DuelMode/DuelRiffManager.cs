@@ -13,15 +13,26 @@ public class DuelRiffManager : RiffManager
         OnNotePlayed += PlayNoteSound;
     }
 
+    private void Start()
+    {
+        _riffEventChannel.OnActivateLastRiff += ActivateLastRiff;
+        _riffEventChannel.OnRPressed += OnRPressed;
+        _riffEventChannel.OnPlayNote += PlayNote;
+    }
+
     private void OnDestroy()
     {
+        base.OnDestroy();
+        _riffEventChannel.OnActivateLastRiff -= ActivateLastRiff;
+        _riffEventChannel.OnRPressed -= OnRPressed;
+        _riffEventChannel.OnPlayNote -= PlayNote;
         OnNotePlayed -= PlayNoteSound;
     }
 
-    public void Init(PlayersManager playersManager, PartUI partUI, PauseMenu pauseMenu, DuelMode duelMode)
+    public void Init(PlayersManager playersManager, PartUI partUI, PauseMenu pauseMenu, GameLoop duelMode)
     {
         base.Init(playersManager, partUI, pauseMenu);
-        _duelMode = duelMode;
+        _duelMode = (DuelMode)duelMode;
     }
 
     protected new void PlayNoteSound(int noteIndex) {
@@ -76,5 +87,17 @@ public class DuelRiffManager : RiffManager
         //Change this code slightly when supporting multiple bars
         notesSucceeded = 0;
         madeMistake = false;
+    }
+
+    public void SetScriptables(RiffEventChannel riffEventChannel, MetronomeEventChannel metronomeEventChannel, Parameters parameters)
+    {
+        _riffEventChannel = riffEventChannel;
+        _metronomeEventChannel = metronomeEventChannel;
+        _parameters = parameters;
+    }
+
+    public void ActivateLastRiff()
+    {
+        _isLastRiff = true;
     }
 }

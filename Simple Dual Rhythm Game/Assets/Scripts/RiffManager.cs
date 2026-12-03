@@ -7,7 +7,9 @@ public class RiffManager : MonoBehaviour
 {
     //Access GameLoop here, and DuelMode in DuelRiffManager ish
     
+    [SerializeField] protected Parameters _parameters;
     [SerializeField] protected RiffEventChannel _riffEventChannel;
+    [SerializeField] protected MetronomeEventChannel _metronomeEventChannel;
     
     protected PlayersManager _playersManager;
     //To remove?
@@ -34,11 +36,19 @@ public class RiffManager : MonoBehaviour
         _playersManager = playersManager;
         UIScript = partUI;
         _pauseMenu = pauseMenu;
+
+        partUI.SetUp(_parameters.bpm, _parameters.beatPerBar, AddTrackedNote, RemoveTrackedIcon);
+        OnNotePlayed += partUI.DrawNewNote;
+        _metronomeEventChannel.OnNextPhase += GameStateChanged;
     }
 
-    private void OnDestroy()
+    protected void OnDestroy()
     {
+        _metronomeEventChannel.OnNextPhase -= GameStateChanged;
+        _riffEventChannel.OnRPressed -= OnRPressed;
+        
         OnNotePlayed -= PlayNoteSound;
+        OnNotePlayed = null;
     }
 
     //Have events for notes succeeded

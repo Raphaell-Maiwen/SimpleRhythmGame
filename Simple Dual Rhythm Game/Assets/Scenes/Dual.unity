@@ -491,12 +491,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pauseMenu: {fileID: 1318553705777774472}
-  _riffManager: {fileID: 0}
   _parameters: {fileID: 11400000, guid: a81dc9dbbe1494946b7cb4d1a8c13516, type: 2}
   UIScript: {fileID: 1179943225}
   _metronome: {fileID: 6642081753353289859}
   _metronomeEventChannel: {fileID: 11400000, guid: 7f01d6c58f935e044b302549deceb095,
     type: 2}
+  _riffEventChannel: {fileID: 11400000, guid: 689f04c25674ba64a81f68e9eb1e3e5f, type: 2}
   _gameManager: {fileID: 1498790762}
   playersScript: {fileID: 1840136374}
   statesSeries: 02000000000000000200000001000000030000000200000001000000
@@ -3461,6 +3461,12 @@ PrefabInstance:
       propertyPath: _playerJoinText
       value: 
       objectReference: {fileID: 262139903}
+    - target: {fileID: 1538531165152987841, guid: 09830e195313fef42aea4c65a5641ca8,
+        type: 3}
+      propertyPath: _riffEventChannel
+      value: 
+      objectReference: {fileID: 11400000, guid: 689f04c25674ba64a81f68e9eb1e3e5f,
+        type: 2}
     - target: {fileID: 1700703924793852099, guid: 09830e195313fef42aea4c65a5641ca8,
         type: 3}
       propertyPath: m_Name

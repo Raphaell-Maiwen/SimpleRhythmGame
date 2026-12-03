@@ -331,8 +331,7 @@ public class InputRedirector : MonoBehaviour
 
                     // Releasing space key will toggle whether we forward events to Unity
                     bool keyPressed = (keyboard.Flags & RawKeyboardFlags.RI_KEY_BREAK) == 0;
-
-                    Debug.Log($"dev={header.hDevice} vk={keyboard.VKey} down={keyPressed}");
+                    
                     //TODO Send notification here
                     //Device key pressed
                     try
