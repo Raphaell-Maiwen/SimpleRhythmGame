@@ -332,11 +332,14 @@ public class InputRedirector : MonoBehaviour
                     // Releasing space key will toggle whether we forward events to Unity
                     bool keyPressed = (keyboard.Flags & RawKeyboardFlags.RI_KEY_BREAK) == 0;
                     
-                    //TODO Send notification here
-                    //Device key pressed
+                    int vKey = keyboard.VKey;
+                    bool isExtended = (keyboard.Flags & (RawKeyboardFlags.RI_KEY_E0 | RawKeyboardFlags.RI_KEY_E1)) != 0;
+                    if (!isExtended)
+                        vKey = ScanCodeToQwertyVKey(keyboard.MakeCode, vKey);
+
                     try
                     {
-                        _onAnyKeyPressed?.Invoke((int)header.hDevice, keyboard.VKey, keyPressed);
+                        _onAnyKeyPressed?.Invoke((int)header.hDevice, vKey, keyPressed);
                     }
                     catch (Exception e)
                     {
@@ -391,6 +394,20 @@ public class InputRedirector : MonoBehaviour
             throw new Win32Exception(Marshal.GetLastWin32Error(), "Failed to figure out whether we're running under WOW64.");
 
         return isWow64;
+    }
+    
+    // Maps physical key positions (scan code set 1) to the VK codes
+    // those keys produce on a US QWERTY layout. Unmapped keys keep their original VKey.
+    static int ScanCodeToQwertyVKey(ushort scanCode, int fallbackVKey)
+    {
+        switch (scanCode)
+        {
+            case 0x2C: return 'Z'; // 0x5A
+            case 0x2D: return 'X'; // 0x58
+            case 0x2E: return 'C'; // 0x43
+            case 0x2F: return 'V'; // 0x56
+            default:   return fallbackVKey;
+        }
     }
 
 #endif // UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
