@@ -2435,7 +2435,7 @@ MonoBehaviour:
   stopGame:
     m_PersistentCalls:
       m_Calls: []
-  riffsToDo: 3
+  riffsToDo: 2
   metronomeScript: {fileID: 6642081753353289859}
   _duelMode: {fileID: 216581237}
 --- !u!1 &1542435350

@@ -15,16 +15,27 @@ public class PhasesManager: MonoBehaviour
 
     public static Action OnAllPhasesCycledThrough;
 
+    private void Awake()
+    {
+        ResetManager();
+    }
+
     public static void Init(List<GameState> states, Metronome metronome)
     {
-        statesSeries = states;
+        statesSeries = new List<GameState>(states);
         
         CurrentStateIndex = statesSeries.Count - 1;
         NextStateIndex = 0;
-        
-        //Assign metronome?
     }
-    
+
+    public static void ResetManager()
+    {
+        CurrentState = GameState.Playing;
+        NextState = GameState.Playing;
+        CurrentStateIndex = statesSeries.Count - 1;
+        NextStateIndex = 0;
+    }
+
     public static void ChangeState(int newStateIndex)
     {
         CurrentStateIndex = newStateIndex;

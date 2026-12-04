@@ -7,6 +7,8 @@ public class RiffManager : MonoBehaviour
 {
     //Access GameLoop here, and DuelMode in DuelRiffManager ish
     
+    public bool _isLastRiff;
+    
     [SerializeField] protected Parameters _parameters;
     [SerializeField] protected RiffEventChannel _riffEventChannel;
     [SerializeField] protected MetronomeEventChannel _metronomeEventChannel;
@@ -28,6 +30,7 @@ public class RiffManager : MonoBehaviour
 
     private void Awake()
     {
+        Debug.Log("Riff Manager note added");
         OnNotePlayed += PlayNoteSound;
     }
 
@@ -171,7 +174,14 @@ public class RiffManager : MonoBehaviour
     //Different implementation for DuelMode
     protected void PlayNoteSound(int noteIndex)
     {
-        AudioManager.Instance.PlayNote(_playersManager.CurrentPlayer.index, noteIndex);
+        if (!_isLastRiff)
+        {
+            AudioManager.Instance.PlayNote(_playersManager.CurrentPlayer.index, noteIndex);
+        }
+        else
+        {
+            AudioManager.Instance.PlayFinaleNote(_playersManager.CurrentPlayer.index, noteIndex);
+        }
     }
 
     public void OnRPressed(int playerIndex, int currentPlayerIndex) 

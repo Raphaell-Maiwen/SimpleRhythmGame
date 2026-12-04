@@ -59,7 +59,7 @@ public class PartUI : MonoBehaviour
 
     List<NoteIcon> iconsInPlay;
 
-    bool firstTick;
+    bool firstTickDone;
 
     public class TrackerData {
         public GameObject trackerGO;
@@ -215,7 +215,7 @@ public class PartUI : MonoBehaviour
 
     public void FirstTick()
     {
-        firstTick = true;
+        firstTickDone = true;
     }
 
     public void UpdateCountdown(int metronomeCounter)
@@ -234,7 +234,8 @@ public class PartUI : MonoBehaviour
     }
 
     private void Update() {
-        if (firstTick) {
+        if (firstTickDone)
+        {
             foreach (TrackerData tracker in trackers) {
                 tracker.timer += Time.deltaTime;
                 tracker.percent = tracker.timer / trackerSpeed;

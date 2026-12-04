@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class DuelRiffManager : RiffManager
 {
-    public bool _isLastRiff;
     private DuelMode _duelMode;
 
     private void Awake()
@@ -35,7 +34,8 @@ public class DuelRiffManager : RiffManager
         _duelMode = (DuelMode)duelMode;
     }
 
-    protected new void PlayNoteSound(int noteIndex) {
+    protected new void PlayNoteSound(int noteIndex)
+    {
         if (!_isLastRiff)
         {
             AudioManager.Instance.PlayNote(_playersManager.CurrentPlayer.index, noteIndex);

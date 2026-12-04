@@ -25,8 +25,6 @@ public class MetronomeEventChannel : ScriptableObject
     public void StartTutorial(TutorialStepsManager stepsManager, Action firstTick)
     {
         _metronome.TutorialStartGame(stepsManager, firstTick);
-        
-        //OnStartTutorial?.Invoke(60, 4, _riffManager.AddTrackedNote, _riffManager.RemoveTrackedIcon);
     }
 
     public void FirstTick()
