@@ -27,7 +27,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 4c09c2e672e09d446a7364b0012799b9, type: 3}
     - {fileID: 8300000, guid: db7637e1758390142813e57925793453, type: 3}
   _soundSetsPool:
-  - soundSetName: Placeholder
+  - soundSetName: Zap
     _audioClips:
     - {fileID: 8300000, guid: 2557a44c5ade57d46a54f237678277a0, type: 3}
     - {fileID: 8300000, guid: ae225b0e21fc4c94cb7ff6accdab538a, type: 3}

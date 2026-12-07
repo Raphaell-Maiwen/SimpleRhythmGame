@@ -28,9 +28,6 @@ public class RaceMode : GameLoop
     [SerializeField] private Text _player1NotesLeft;
     [SerializeField] private Text _player2NotesLeft;
 
-    [SerializeField] private AudioSource[] _instrumentsSounds;
-    [SerializeField] private AudioSource _wrongNote;
-
     private List<RacePlayer> _players = new List<RacePlayer>();
 
     public Queue<int> _notes = new Queue<int>();
@@ -85,7 +82,7 @@ public class RaceMode : GameLoop
     {
         if (playerIndex < _players.Count && enabled)
         {
-            _players[playerIndex].PlayNote(noteIndex, currentPlayerIndex);
+            _players[playerIndex].PlayNote(noteIndex, playerIndex);
         }
     }
 
@@ -94,15 +91,15 @@ public class RaceMode : GameLoop
         return true;
     }
 
-    public void PlaySound(int soundIndex) 
+    public void PlaySound(int player, int noteCode) 
     {
-        if (soundIndex > -1)
+        if (noteCode > -1)
         {
-            _instrumentsSounds[soundIndex].Play();
+            AudioManager.Instance.PlayNote(player, noteCode);
         }
         else 
         {
-            _wrongNote.Play();
+            AudioManager.Instance.PlaySound("WrongNote");
         }
     }
 

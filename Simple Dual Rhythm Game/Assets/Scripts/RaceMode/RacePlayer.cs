@@ -61,11 +61,11 @@ public class RacePlayer : MonoBehaviour
         _playerNotesQueue.Enqueue(newNote);
     }
 
-    public void PlayNote(int noteIndex, int currentPlayerIndex)
+    public void PlayNote(int noteIndex, int playerIndex)
     {
         if (noteIndex == _spawnedRaceNotes.Peek().value)
         {
-            GoodNote();
+            GoodNote(playerIndex);
 
             if (_spawnedRaceNotes.Count == 0)
             {
@@ -84,13 +84,13 @@ public class RacePlayer : MonoBehaviour
         UpdateNotesLeftUI();
     }
 
-    private void GoodNote()
+    private void GoodNote(int playerIndex)
     {
         var note = _spawnedRaceNotes.Dequeue();
 
         note.transform.position = _raceMode._outOfScreenAnchor.transform.position;
         _currentPool[note.value].raceNotes.Add(note);
-        _raceMode.PlaySound(note.value);
+        _raceMode.PlaySound(playerIndex, note.value);
     }
 
     private void CheckEndOfRaceOrBlock()
@@ -113,7 +113,7 @@ public class RacePlayer : MonoBehaviour
     private void WrongNote()
     {
         //Do something in the UI
-        _raceMode.PlaySound(-1);
+        _raceMode.PlaySound(-1, -1);
         
         for (int i = 0; i < _raceMode.GetNotePenalty(); i++)
         {

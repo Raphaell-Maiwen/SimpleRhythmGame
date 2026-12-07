@@ -100,6 +100,7 @@ public class AudioManager : MonoBehaviour
 
     public void PlaySound(string soundName)
     {
+        Debug.Log("Playing sound " + soundName);
         if (_gameSounds.ContainsKey(soundName))
         {
             _gameSounds[soundName].Play();

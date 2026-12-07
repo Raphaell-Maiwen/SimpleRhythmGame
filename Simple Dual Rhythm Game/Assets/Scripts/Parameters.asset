@@ -15,11 +15,11 @@ MonoBehaviour:
   bpm: 90
   beatPerBar: 4
   bars: 1
-  inputMode: 2
+  inputMode: 1
   fKeysOn: 0
   _soundSetsSO: {fileID: 11400000, guid: 9fb7fde16aac76d43920fc4a00829cdb, type: 2}
   player1SoundsSet: Default
-  player2SoundsSet: Default
+  player2SoundsSet: Zap
   _player1SoundSetValue: 0
   _player2SoundSetValue: 0
   _player1LeftHanded: 0
