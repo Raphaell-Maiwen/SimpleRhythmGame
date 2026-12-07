@@ -11723,8 +11723,6 @@ MonoBehaviour:
     m_Options:
     - m_Text: Keyboard
       m_Image: {fileID: 0}
-    - m_Text: Gamepad
-      m_Image: {fileID: 0}
     - m_Text: Keytar
       m_Image: {fileID: 0}
   m_OnValueChanged:
@@ -12789,7 +12787,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2059042945}
   m_Direction: 0
   m_MinValue: 1
-  m_MaxValue: 4
+  m_MaxValue: 2
   m_WholeNumbers: 1
   m_Value: 1
   m_OnValueChanged:
@@ -15697,8 +15695,6 @@ MonoBehaviour:
   m_Options:
     m_Options:
     - m_Text: Keyboard
-      m_Image: {fileID: 0}
-    - m_Text: Gamepad
       m_Image: {fileID: 0}
     - m_Text: Keytar
       m_Image: {fileID: 0}
