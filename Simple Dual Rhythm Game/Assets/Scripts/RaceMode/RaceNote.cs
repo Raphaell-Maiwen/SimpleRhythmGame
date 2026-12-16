@@ -8,7 +8,7 @@ public class RaceNote : MonoBehaviour
     private bool _onScreen;
     public int value;
     
-    private List<Tweener> _tweeners = new List<Tweener>();
+    private Tweener _shakeTween;
     [SerializeField] private float _shakeDuration;
     [SerializeField] private float _shakeStrength;
     [SerializeField] private int _shakeVibrato;
@@ -18,34 +18,30 @@ public class RaceNote : MonoBehaviour
     {
         DOTween.Init(this);
     }
-    
+
     public void WrongNoteVFX()
     {
-        if (_tweeners.Count == 0)
+        if (_shakeTween != null && _shakeTween.IsActive())
+        {
+            _shakeTween.Kill();
+            transform.position = _startPosition;
+        }
+        else
         {
             _startPosition = transform.position;
         }
 
-        ResetTweens();
-        transform.position = _startPosition;
-        
-        _tweeners.Add(transform.DOShakePosition(_shakeDuration, _shakeStrength, _shakeVibrato));
+        _shakeTween = transform.DOShakePosition(_shakeDuration, _shakeStrength, _shakeVibrato)
+            .OnComplete(() => transform.position = _startPosition)
+            .OnKill(() => _shakeTween = null);
     }
 
     public void RightNoteVFX()
     {
-        ResetTweens();
-    }
-
-    private void ResetTweens()
-    {
-        if (_tweeners.Count > 0)
+        if (_shakeTween != null && _shakeTween.IsActive())
         {
-            foreach (var tweener in _tweeners) 
-            {
-                tweener.Kill();
-            }
-            _tweeners.Clear();
+            _shakeTween.Kill();
+            transform.position = _startPosition;
         }
     }
 }

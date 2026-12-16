@@ -27,6 +27,8 @@ public class RaceMode : GameLoop
     [SerializeField] private Text _onePlayerNotesLeft;
     [SerializeField] private Text _player1NotesLeft;
     [SerializeField] private Text _player2NotesLeft;
+    [SerializeField] private Text _player1Penalty;
+    [SerializeField] private Text _player2Penalty;
 
     private List<RacePlayer> _players = new List<RacePlayer>();
 
@@ -45,12 +47,12 @@ public class RaceMode : GameLoop
 
         if (_parameters.numberOfPlayers == 1)
         {
-            CreatePlayer(_notesSpawnAnchorOnePlayer, 0, _onePlayerNotesLeft);
+            CreatePlayer(_notesSpawnAnchorOnePlayer, 0, _onePlayerNotesLeft, _player1Penalty);
         }
         else 
         {
-            CreatePlayer(_notesSpawnAnchorTwoPlayers1, 0, _player1NotesLeft);
-            CreatePlayer(_notesSpawnAnchorTwoPlayers2, 1, _player2NotesLeft);
+            CreatePlayer(_notesSpawnAnchorTwoPlayers1, 0, _player1NotesLeft, _player1Penalty);
+            CreatePlayer(_notesSpawnAnchorTwoPlayers2, 1, _player2NotesLeft, _player2Penalty);
         }
 
         for (int i = 0; i < _parameters.numberOfNotes; i++)
@@ -71,10 +73,10 @@ public class RaceMode : GameLoop
         }
     }
 
-    private void CreatePlayer(Transform anchor, int playerIndex, Text playerNotesLeftText) 
+    private void CreatePlayer(Transform anchor, int playerIndex, Text playerNotesLeftText, Text playerPenaltyText) 
     {
         RacePlayer player = gameObject.AddComponent<RacePlayer>();
-        player.Init(anchor, _currentPool, this, playerIndex, playerNotesLeftText, _moveDownSpeed);
+        player.Init(anchor, _currentPool, this, playerIndex, playerNotesLeftText, playerPenaltyText, _moveDownSpeed);
         _players.Add(player);
     }
 
