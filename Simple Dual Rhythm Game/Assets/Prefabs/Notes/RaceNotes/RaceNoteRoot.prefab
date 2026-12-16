@@ -236,3 +236,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   value: 0
+  _shakeDuration: 0.5
+  _shakeStrength: 0.5
+  _shakeVibrato: 300

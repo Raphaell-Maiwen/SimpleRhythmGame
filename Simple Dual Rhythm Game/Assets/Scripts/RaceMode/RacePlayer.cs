@@ -63,7 +63,9 @@ public class RacePlayer : MonoBehaviour
 
     public void PlayNote(int noteIndex, int playerIndex)
     {
-        if (noteIndex == _spawnedRaceNotes.Peek().value)
+        var note = _spawnedRaceNotes.Peek();
+        
+        if (noteIndex == note.value)
         {
             GoodNote(playerIndex);
 
@@ -78,7 +80,7 @@ public class RacePlayer : MonoBehaviour
         }
         else 
         {
-            WrongNote();
+            WrongNote(note);
         }
 
         UpdateNotesLeftUI();
@@ -87,10 +89,11 @@ public class RacePlayer : MonoBehaviour
     private void GoodNote(int playerIndex)
     {
         var note = _spawnedRaceNotes.Dequeue();
-
+        note.RightNoteVFX();
+        _raceMode.PlaySound(playerIndex, note.value);
+        
         note.transform.position = _raceMode._outOfScreenAnchor.transform.position;
         _currentPool[note.value].raceNotes.Add(note);
-        _raceMode.PlaySound(playerIndex, note.value);
     }
 
     private void CheckEndOfRaceOrBlock()
@@ -110,10 +113,10 @@ public class RacePlayer : MonoBehaviour
         _notesLeftText.text = "Notes lefts: " + (_playerNotesQueue.Count + _spawnedRaceNotes.Count);
     }
 
-    private void WrongNote()
+    private void WrongNote(RaceNote note)
     {
-        //Do something in the UI
         _raceMode.PlaySound(-1, -1);
+        note.WrongNoteVFX();
         
         for (int i = 0; i < _raceMode.GetNotePenalty(); i++)
         {
@@ -138,9 +141,6 @@ public class RacePlayer : MonoBehaviour
     {
         var currentNoteY = _notesTarget.position.y;
         int counter = 0;
-
-        //Vector3 direction = _notesTarget.position - note.transform.position;
-        //note.transform.position += (direction.normalized * _moveDownSpeed * Time.deltaTime);
 
         foreach (var note in _spawnedRaceNotes)
         {
