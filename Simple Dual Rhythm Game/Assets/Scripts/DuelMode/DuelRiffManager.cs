@@ -7,11 +7,6 @@ public class DuelRiffManager : RiffManager
 {
     private DuelMode _duelMode;
 
-    private void Awake()
-    {
-        OnNotePlayed += PlayNoteSound;
-    }
-
     private void Start()
     {
         _riffEventChannel.OnActivateLastRiff += ActivateLastRiff;
@@ -19,18 +14,17 @@ public class DuelRiffManager : RiffManager
         _riffEventChannel.OnPlayNote += PlayNote;
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
         base.OnDestroy();
         _riffEventChannel.OnActivateLastRiff -= ActivateLastRiff;
         _riffEventChannel.OnRPressed -= OnRPressed;
         _riffEventChannel.OnPlayNote -= PlayNote;
-        OnNotePlayed -= PlayNoteSound;
     }
 
-    public void Init(PlayersManager playersManager, PartUI partUI, PauseMenu pauseMenu, GameLoop duelMode)
+    public void Init(PlayersManager playersManager, PauseMenu pauseMenu, GameLoop duelMode)
     {
-        base.Init(playersManager, partUI, pauseMenu);
+        base.Init(playersManager, pauseMenu);
         _duelMode = (DuelMode)duelMode;
     }
 
@@ -70,8 +64,9 @@ public class DuelRiffManager : RiffManager
         if (PhasesManager.NextState == GameState.Recording) {
             _riffLength = 0;
         }
-        else if(PhasesManager.CurrentState != GameState.Playing) {
-            UIScript.UnPlayedAllNotes();
+        else if(PhasesManager.CurrentState != GameState.Playing)
+        {
+            _riffEventChannel.UnplayAllNotes();
         }
         
         //A generic "phase changed" event
@@ -82,7 +77,7 @@ public class DuelRiffManager : RiffManager
         }
 
         //Conditional here? Or called from PhasesManager event???
-        UIScript.SetNextBar();
+        _riffEventChannel.NextBarRequested();
 
         //Change this code slightly when supporting multiple bars
         notesSucceeded = 0;

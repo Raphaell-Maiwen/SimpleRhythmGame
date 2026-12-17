@@ -15,7 +15,7 @@ public class MetronomeEventChannel : ScriptableObject
     public Action OnNewBar;
     public Action<int,int> OnTempoChanged;
 
-    public Action<float, float, UnityAction<NoteIcon>, UnityAction<NoteIcon>> OnStartTutorial;
+    public Action<float, float> OnStartTutorial;
     
     public void RegisterMetronome(Metronome metronome)
     {

@@ -14,8 +14,6 @@ public class RiffManager : MonoBehaviour
     [SerializeField] protected MetronomeEventChannel _metronomeEventChannel;
     
     protected PlayersManager _playersManager;
-    //To remove?
-    protected PartUI UIScript;
     protected PauseMenu _pauseMenu;
     
     protected int _riffLength;
@@ -26,47 +24,38 @@ public class RiffManager : MonoBehaviour
     
     private List<NoteIcon> _currentTrackedNotes = new List<NoteIcon>();
 
-    public Action<int> OnNotePlayed;
-
-    private void Awake()
+    protected virtual void Awake()
     {
         Debug.Log("Riff Manager note added");
-        OnNotePlayed += PlayNoteSound;
     }
 
-    public void Init(PlayersManager playersManager, PartUI partUI, PauseMenu pauseMenu)
+    public void Init(PlayersManager playersManager, PauseMenu pauseMenu)
     {
         _playersManager = playersManager;
-        UIScript = partUI;
         _pauseMenu = pauseMenu;
-
-        partUI.SetUp(_parameters.bpm, _parameters.beatPerBar, AddTrackedNote, RemoveTrackedIcon);
-        OnNotePlayed += partUI.DrawNewNote;
+        
+        _riffEventChannel.OnNoteEnteredTracker += AddTrackedNote;
+        _riffEventChannel.OnNoteExitedTracker += RemoveTrackedIcon;
         _metronomeEventChannel.OnNextPhase += GameStateChanged;
     }
 
-    protected void OnDestroy()
+    protected virtual void OnDestroy()
     {
         _metronomeEventChannel.OnNextPhase -= GameStateChanged;
         _riffEventChannel.OnRPressed -= OnRPressed;
-        
-        OnNotePlayed -= PlayNoteSound;
-        OnNotePlayed = null;
+        _riffEventChannel.OnNoteEnteredTracker -= AddTrackedNote;
+        _riffEventChannel.OnNoteExitedTracker -= RemoveTrackedIcon;
     }
 
     //Have events for notes succeeded
     public void PlayNote(int noteIndex, int playerIndex, int currentPlayerIndex)
     {
         if (playerIndex != currentPlayerIndex) return;
-
-        //Maybe modify with timing, or collision or something
-        if (PhasesManager.CurrentState == GameState.Silence 
-            && PhasesManager.CurrentState == GameState.Recording) return;
         
         if (PhasesManager.CurrentState == GameState.Recording) {
             _riffLength++;
-            //Event for note, with DrawNetNote and PlayNoteSound
-            OnNotePlayed?.Invoke(noteIndex);
+            _riffEventChannel.NotePlayed(noteIndex);
+            PlayNoteSound(noteIndex);
         }
         else if (PhasesManager.CurrentState == GameState.Playing 
                  || PhasesManager.NextState == GameState.Playing) {
@@ -110,37 +99,43 @@ public class RiffManager : MonoBehaviour
         }
     }
     
-    bool IsRightNote(int noteIndex) 
+    bool IsRightNote(int noteIndex)
     {
-        float smallestSqrDistance = 1000f;
-        NoteIcon closestIcon = null;
+        NoteIcon closestMatch = null;
+        NoteIcon closestAny = null;
+        float matchDist = float.MaxValue;
+        float anyDist = float.MaxValue;
 
-        foreach(NoteIcon note in _currentTrackedNotes)
+        foreach (NoteIcon note in _currentTrackedNotes)
         {
-            if (note.GetState() == NoteState.Unplayed)
+            if (note.GetState() != NoteState.Unplayed) continue;
+
+            float dist = _riffEventChannel.SqrDistanceToTracker(note);
+
+            if (closestAny == null || dist < anyDist)
             {
-                if (note.GetIndex() == noteIndex)
-                {
-                    note.ChangeState(NoteState.Played);
-                    _currentTrackedNotes.Remove(note);
-                    return true;
-                }
-                else
-                {
-                    var distance = Vector3.SqrMagnitude(note.transform.position - UIScript.currentTracker.transform.position);
-                    if (distance < smallestSqrDistance)
-                    {
-                        closestIcon = note;
-                        smallestSqrDistance = distance;
-                    }
-                }
+                closestAny = note;
+                anyDist = dist;
+            }
+
+            if (note.GetIndex() == noteIndex && (closestMatch == null || dist < matchDist))
+            {
+                closestMatch = note;
+                matchDist = dist;
             }
         }
 
-        if (closestIcon != null)
+        if (closestMatch != null)
         {
-            closestIcon.ChangeState(NoteState.Wrong);
-            _currentTrackedNotes.Remove(closestIcon);
+            closestMatch.ChangeState(NoteState.Played);
+            _currentTrackedNotes.Remove(closestMatch);
+            return true;
+        }
+
+        if (closestAny != null)
+        {
+            closestAny.ChangeState(NoteState.Wrong);
+            _currentTrackedNotes.Remove(closestAny);
         }
 
         return false;
@@ -172,7 +167,8 @@ public class RiffManager : MonoBehaviour
     }
 
     //Different implementation for DuelMode
-    protected void PlayNoteSound(int noteIndex)
+
+    protected virtual void PlayNoteSound(int noteIndex)
     {
         if (!_isLastRiff)
         {
@@ -192,13 +188,13 @@ public class RiffManager : MonoBehaviour
 
             PhasesManager.ChangeState(0);
             PhasesManager.ChangeNextState(1);
-            UIScript.SetNextBar();
-            UIScript.UpdateCountdown(0);
+            _riffEventChannel.NextBarRequested();
+            
+            _riffEventChannel.SetForgotRecordUI(false);
+            _riffEventChannel.EmptySoloResolved();
 
             _pauseMenu.TogglePauseMenuBehaviour();
             _isPausingForEmptySolo = false;
-            UIScript.SetForgotRecordUI(false);
-            UIScript.currentTracker = null;
         }
     }
 
@@ -207,7 +203,7 @@ public class RiffManager : MonoBehaviour
         _isPausingForEmptySolo = true;
         //Call in duelMode
         _pauseMenu.TogglePauseMenuBehaviour();
-        UIScript.SetForgotRecordUI(true);
+        _riffEventChannel.SetForgotRecordUI(true);
 
         Time.timeScale = 0;
     }

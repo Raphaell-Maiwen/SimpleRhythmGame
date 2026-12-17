@@ -12,7 +12,30 @@ public class RiffEventChannel : ScriptableObject
     public Action<int, int> OnRPressed;
     public Action OnActivateLastRiff;
     
-    //TODO: delete?
+    public Action<int> OnNotePlayed;
+    public Action OnNextBarRequested;
+    public Action OnUnplayAllNotes;
+    public Action<bool> OnForgotRecordUIChanged;
+    public Action OnEmptySoloResolved;
+    
+    public Action<NoteIcon> OnNoteEnteredTracker;
+    public Action<NoteIcon> OnNoteExitedTracker;
+
+    public void NotePlayed(int i) => OnNotePlayed?.Invoke(i);
+    public void NextBarRequested() => OnNextBarRequested?.Invoke();
+    public void UnplayAllNotes() => OnUnplayAllNotes?.Invoke();
+    public void SetForgotRecordUI(bool active) => OnForgotRecordUIChanged?.Invoke(active);
+    public void EmptySoloResolved() => OnEmptySoloResolved?.Invoke();
+    public void NoteEnteredTracker(NoteIcon n) => OnNoteEnteredTracker?.Invoke(n);
+    public void NoteExitedTracker(NoteIcon n) => OnNoteExitedTracker?.Invoke(n);
+    
+    public Func<NoteIcon, float> GetSqrDistanceToTracker;
+
+    public float SqrDistanceToTracker(NoteIcon note)
+    {
+        return GetSqrDistanceToTracker != null ? GetSqrDistanceToTracker(note) : float.MaxValue;
+    }
+    
     public void InitRiffManager(PlayersManager playersManager, PartUI partUI, PauseMenu pauseMenu, GameLoop gameLoop)
     {
         OnRiffManagerInitiating?.Invoke(playersManager, partUI, pauseMenu, gameLoop);

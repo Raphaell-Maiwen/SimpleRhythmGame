@@ -10,6 +10,7 @@ using static Metronome;
 public class PartUI : MonoBehaviour
 {
     [SerializeField] private MetronomeEventChannel _metronomeEventChannel;
+    [SerializeField] RiffEventChannel _riffEventChannel;
     
     [SerializeField] private Camera _camera;
     [SerializeField] private float[] _orthographicSizeArray;
@@ -54,12 +55,11 @@ public class PartUI : MonoBehaviour
     [SerializeField] private List<NestedNotesList> _FKeysNotesPool;
     private List<NestedNotesList> _currentPool = new List<NestedNotesList>();
 
-    public UnityEvent<NoteIcon> OnNoteTriggerEnter;
-    public UnityEvent<NoteIcon> OnNoteTriggerExit;
-
     List<NoteIcon> iconsInPlay;
 
     bool firstTickDone;
+    
+    private bool _isSetUp;
 
     public class TrackerData {
         public GameObject trackerGO;
@@ -95,6 +95,18 @@ public class PartUI : MonoBehaviour
 
         _metronomeEventChannel.OnFirstTick += FirstTick;
         _metronomeEventChannel.OnStartTutorial += SetUp;
+        
+        _riffEventChannel.OnNotePlayed += DrawNewNote;
+        _riffEventChannel.OnNextBarRequested += SetNextBar;
+        _riffEventChannel.OnUnplayAllNotes += UnPlayedAllNotes;
+        _riffEventChannel.OnForgotRecordUIChanged += SetForgotRecordUI;
+        _riffEventChannel.OnEmptySoloResolved += OnEmptySoloResolved;
+        _riffEventChannel.GetSqrDistanceToTracker = SqrDistanceToTracker;
+    }
+
+    private void Start()
+    {
+        SetUp(_parameters.bpm, _parameters.beatPerBar);
     }
 
     private void OnDestroy()
@@ -108,9 +120,19 @@ public class PartUI : MonoBehaviour
         _metronomeEventChannel.OnNewBar -= NewBar;
         _metronomeEventChannel.OnStartTutorial -= SetUp;
         PhasesManager.OnAllPhasesCycledThrough -= EraseAllNotes;
+        
+        _riffEventChannel.OnNotePlayed -= DrawNewNote;
+        _riffEventChannel.OnNextBarRequested -= SetNextBar;
+        _riffEventChannel.OnUnplayAllNotes -= UnPlayedAllNotes;
+        _riffEventChannel.OnForgotRecordUIChanged -= SetForgotRecordUI;
+        _riffEventChannel.OnEmptySoloResolved -= OnEmptySoloResolved;
+        _riffEventChannel.GetSqrDistanceToTracker = null;
     }
 
-    public void SetUp(float bpm, float beatPerBar, UnityAction<NoteIcon> AddTrackedNote, UnityAction<NoteIcon> RemoveTrackedNote) {
+    public void SetUp(float bpm, float beatPerBar)
+    {
+        if (_isSetUp) return;
+        _isSetUp = true;
         trackerSpeed = 60 / bpm * beatPerBar * (2 + _parameters.bars);
 
         //Assign icons according to controller / keyboard style
@@ -125,18 +147,13 @@ public class PartUI : MonoBehaviour
 
         trackers = new Queue<TrackerData>();
         for (int i = trackersList.Count - 1; i > -1; i--) {
-            GameObject newTracker = trackersList[i];
-            if (i == 1) {
-                //(bpm / 60) * beatPerBar * bars / 2
-                trackers.Enqueue(new TrackerData(newTracker, 0, 
-                    0, newTracker.transform.position));
-            }
-            else {
-                trackers.Enqueue(new TrackerData(newTracker, 0, 0, newTracker.transform.position));
-            }
+            GameObject newTracker = trackersList[i];    
+            trackers.Enqueue(new TrackerData(newTracker, 0, 0, newTracker.transform.position));
 
-            newTracker.GetComponent<Tracker>().OnNoteTriggerEnter.AddListener(AddTrackedNote);
-            newTracker.GetComponent<Tracker>().OnNoteTriggerExit.AddListener(RemoveTrackedNote);
+            var tracker = newTracker.GetComponent<Tracker>();
+            
+            tracker.OnNoteTriggerEnter.AddListener(_riffEventChannel.NoteEnteredTracker);
+            tracker.OnNoteTriggerExit.AddListener(_riffEventChannel.NoteExitedTracker);
         }
         
         _metronomeEventChannel.OnNewBar += NewBar;
@@ -212,6 +229,12 @@ public class PartUI : MonoBehaviour
         bool playAgain = PhasesManager.GetPreviousState(PhasesManager.CurrentStateIndex) != GameState.ChangePlayer && PhasesManager.NextState == GameState.Playing;
         ChangeNextStateMessage(PhasesManager.NextState, playAgain);
     }
+    
+    private float SqrDistanceToTracker(NoteIcon note)
+    {
+        if (currentTracker == null) return float.MaxValue;
+        return Vector3.SqrMagnitude(note.transform.position - currentTracker.transform.position);
+    }
 
     public void FirstTick()
     {
@@ -278,6 +301,13 @@ public class PartUI : MonoBehaviour
         for (int i = 0; i < iconsInPlay.Count; i++) {
             iconsInPlay[i].ChangeState(NoteState.Unplayed);
         }
+    }
+    
+    private void OnEmptySoloResolved()
+    {
+        UpdateCountdown(0);
+        SetNextBar();
+        currentTracker = null;
     }
 
     void GenerateBars() {

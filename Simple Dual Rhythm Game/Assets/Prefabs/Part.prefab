@@ -170,6 +170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _metronomeEventChannel: {fileID: 11400000, guid: 7f01d6c58f935e044b302549deceb095,
     type: 2}
+  _riffEventChannel: {fileID: 11400000, guid: 689f04c25674ba64a81f68e9eb1e3e5f, type: 2}
   _camera: {fileID: 0}
   _orthographicSizeArray:
   - 5
@@ -1779,12 +1780,6 @@ MonoBehaviour:
     - {fileID: 946020912392953940}
     - {fileID: 7100236278311401747}
     - {fileID: 3244341487714512660}
-  OnNoteTriggerEnter:
-    m_PersistentCalls:
-      m_Calls: []
-  OnNoteTriggerExit:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &2852903534344089812
 GameObject:
   m_ObjectHideFlags: 0

@@ -26,7 +26,7 @@ public class DuelMode : GameLoop
         
         DuelRiffManager riffManager = gameObject.AddComponent<DuelRiffManager>();
         riffManager.SetScriptables(_riffEventChannel, _metronomeEventChannel, _parameters);
-        riffManager.Init(playersScript, UIScript, _pauseMenu, this);
+        riffManager.Init(playersScript, _pauseMenu, this);
     }
 
     private void OnDestroy()
