@@ -58,7 +58,8 @@ public class PartUI : MonoBehaviour
     List<NoteIcon> iconsInPlay;
 
     bool firstTickDone;
-    
+
+    [SerializeField] private bool _isTutorial = true;
     private bool _isSetUp;
 
     public class TrackerData {
@@ -79,7 +80,13 @@ public class PartUI : MonoBehaviour
         iconsInPlay = new List<NoteIcon>();
 
         GenerateBars();
-        SetupAnchorsAndCamera();
+
+        SetupAnchors();
+        
+        if (!_isTutorial)
+        {
+            SetUpCamera();
+        }
 
         if (_parameters.numberOfPlayers > 1)
         {
@@ -162,6 +169,9 @@ public class PartUI : MonoBehaviour
 
     public void ChangeNextStateMessage(GameState nextState, bool playAgain)
     {
+        if (_isTutorial) return;
+        
+        //Put a function / some sort of variable for different scenes (in a scriptable???)
         if (nextState == GameState.Recording)
         {
             _nextStateMessagePanel.SetActive(true);
@@ -243,6 +253,7 @@ public class PartUI : MonoBehaviour
 
     public void UpdateCountdown(int metronomeCounter)
     {
+        Debug.Log("Countdown: " + metronomeCounter);
         _countdownNumbers[metronomeCounter].SetActive(true);
 
         if (metronomeCounter > 0)
@@ -323,7 +334,7 @@ public class PartUI : MonoBehaviour
         }
     }
 
-    private void SetupAnchorsAndCamera() {
+    private void SetupAnchors() {
         Vector3 entryBarPos = _entryBar.position;
         Vector3 exitBarPos = entryBarPos;
         exitBarPos.x += barLength * _parameters.bars + barLength;
@@ -338,7 +349,10 @@ public class PartUI : MonoBehaviour
         trackerAnchorEnd.transform.position = trackerAnchorEndPos;
 
         Difference = trackerAnchorEnd.transform.position - trackerAnchor.transform.position;
+    }
 
+    private void SetUpCamera()
+    {
         if (_parameters.bars > 1)
         {
             Vector3 cameraPos = _camera.transform.position;
