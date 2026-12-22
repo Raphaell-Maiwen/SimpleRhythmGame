@@ -55,10 +55,10 @@ public class OptionsMenu : MonoBehaviour
                 _parameters.inputMode = InputMode.keyboard;
                 break;
             case 1:
-                _parameters.inputMode = InputMode.gamepad;
+                _parameters.inputMode = InputMode.keytar;
                 break;
             case 2:
-                _parameters.inputMode = InputMode.keytar;
+                _parameters.inputMode = InputMode.gamepad;
                 break;
         }
     }
