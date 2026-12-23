@@ -901,3 +901,23 @@ AssetImportParameters requested are different than current active one (requested
   custom:CustomObjectIndexerAttribute: 3ead1caaecf1c488f20bcfeb224b6af5 -> 
   custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
   custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 1173.884553 seconds.
+  path: Assets/Art/2.png
+  artifactKey: Guid(c4a5e13f72b241b46b0dd2ff04e26e91) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Art/2.png using Guid(c4a5e13f72b241b46b0dd2ff04e26e91) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+ -> (artifact id: 'd873f1e9ad2da845cfab7fe40ee6b09d') in 0.109254 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 26.824733 seconds.
+  path: Assets/Art/howToHoldKeyboard.png
+  artifactKey: Guid(5fa64bddea9cc7241acad694ea4170e2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Art/howToHoldKeyboard.png using Guid(5fa64bddea9cc7241acad694ea4170e2) Importer(815301076,1909f56bfc062723c751e8b465ee728b) [PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+ -> (artifact id: '541e7f67a2927646fa480fcea70253ec') in 0.020609 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
