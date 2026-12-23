@@ -48,6 +48,7 @@ public class PauseMenu : MonoBehaviour
 
     public void PlayAgain()
     {
+        _pauseChannel.OnStoppingGame();
         WindowsDeviceApiService.ListWindowsRawDeviceApiDevicesToConsole();
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -56,6 +57,7 @@ public class PauseMenu : MonoBehaviour
 
     public void MainMenu()
     {
+        _pauseChannel.OnStoppingGame();
         SceneManager.LoadScene("MainMenu");
         Time.timeScale = 1f;
     }

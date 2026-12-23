@@ -18,4 +18,10 @@ public class PauseChannel : ScriptableObject
     {
         _onGamePausedOrUnpaused.Invoke(isPaused);
     }
+
+    public void OnStoppingGame()
+    {
+        IsPaused = false;
+        AudioManager.Instance.StopAllSounds();
+    }
 }
