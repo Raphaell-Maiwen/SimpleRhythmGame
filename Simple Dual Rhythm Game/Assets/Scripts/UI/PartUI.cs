@@ -102,6 +102,7 @@ public class PartUI : MonoBehaviour
 
         _metronomeEventChannel.OnFirstTick += FirstTick;
         _metronomeEventChannel.OnStartTutorial += SetUp;
+        _metronomeEventChannel.OnTick += UpdateCountdown;
         
         _riffEventChannel.OnNotePlayed += DrawNewNote;
         _riffEventChannel.OnNextBarRequested += SetNextBar;
@@ -253,7 +254,8 @@ public class PartUI : MonoBehaviour
 
     public void UpdateCountdown(int metronomeCounter)
     {
-        Debug.Log("Countdown: " + metronomeCounter);
+        if (PhasesManager.CurrentState != GameState.Silence) return;
+        
         _countdownNumbers[metronomeCounter].SetActive(true);
 
         if (metronomeCounter > 0)

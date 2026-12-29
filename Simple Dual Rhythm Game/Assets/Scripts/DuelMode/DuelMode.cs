@@ -32,7 +32,6 @@ public class DuelMode : GameLoop
     private void OnDestroy()
     {
         _metronomeEventChannel.OnFirstTick -= FirstTick;
-        _metronomeEventChannel.OnTick -= Tick;
         _metronomeEventChannel.OnNewBar -= NewBar;
         _metronomeEventChannel.OnTempoChanged -= ChangeTempo;
         
@@ -42,10 +41,8 @@ public class DuelMode : GameLoop
     private void SetUpMetronome()
     {
         _metronomeEventChannel.OnFirstTick += FirstTick;
-        _metronomeEventChannel.OnTick += Tick;
         _metronomeEventChannel.OnNewBar += NewBar;
         _metronomeEventChannel.OnTempoChanged += ChangeTempo;
-        //_metronome.OnNextPhase += UIScript.SetNextBar;
     }
 
     private void SetUpPhasesManager()
@@ -67,16 +64,6 @@ public class DuelMode : GameLoop
     public override bool GetEntryGatePosition()
     {
         return PhasesManager.CurrentState == GameState.Silence;
-    }
-
-    
-    //Move to metronome event channel pouet?
-    private void Tick(int beat)
-    {
-        if (PhasesManager.CurrentState == GameState.Silence)
-        {
-            UIScript.UpdateCountdown(beat);
-        }
     }
 
     private void FirstTick()
