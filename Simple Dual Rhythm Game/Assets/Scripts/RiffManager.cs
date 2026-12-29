@@ -164,6 +164,7 @@ public class RiffManager : MonoBehaviour
     
     public virtual void GameStateChanged()
     {
+        Debug.Log("Basic Game State Changed");
     }
 
     //Different implementation for DuelMode

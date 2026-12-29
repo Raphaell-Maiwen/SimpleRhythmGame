@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class TutorialStepsManager : GameLoop
 {
+    [SerializeField] private Parameters _parameters;
+    public  Parameters Parameters => _parameters;
     [SerializeField] private TutorialConfig _testTutorialConfig;
     [SerializeField] private TutorialConfigChannel _tutorialConfigChannel;
     private List<GameObject> _tutorialSteps = new List<GameObject>();
@@ -141,9 +143,9 @@ public class TutorialStepsManager : GameLoop
 
     public override bool GetEntryGatePosition()
     {
-        return true;
+        return PhasesManager.CurrentState == GameState.Silence;
     }
-
+    
     public void OnFretPressed(int noteIndex, int playerIndex)
     {
         //Something to do with currentPlayerIndex and playerIndex

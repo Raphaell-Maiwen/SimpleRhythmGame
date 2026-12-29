@@ -233,7 +233,7 @@ public class PartUI : MonoBehaviour
             newTrackerData.percent = 0;
         }
 
-        newTrackerData.trackerGO.GetComponent<Tracker>().AssignState(PhasesManager.NextState, _playersManager.CurrentPlayer.index == 0 );
+        newTrackerData.trackerGO.GetComponent<Tracker>().AssignState(PhasesManager.NextState, _isTutorial || _playersManager.CurrentPlayer.index == 0 );
         
         trackers.Enqueue(newTrackerData);
         

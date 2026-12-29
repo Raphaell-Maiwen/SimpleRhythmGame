@@ -25,7 +25,11 @@ public class DuelRiffManager : RiffManager
     public void Init(PlayersManager playersManager, PauseMenu pauseMenu, GameLoop duelMode)
     {
         base.Init(playersManager, pauseMenu);
-        _duelMode = (DuelMode)duelMode;
+
+        if (duelMode != null)
+        {
+            _duelMode = (DuelMode)duelMode;
+        }
     }
 
     protected new void PlayNoteSound(int noteIndex)
@@ -43,6 +47,7 @@ public class DuelRiffManager : RiffManager
     public override void GameStateChanged()
     {
         base.GameStateChanged();
+        Debug.Log("Duel Riff Game State Changed");
         
         if (PhasesManager.CurrentState == GameState.Recording && _riffLength == 0)
         {

@@ -2601,6 +2601,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pauseMenu: {fileID: 1318553705777774471}
+  _parameters: {fileID: 11400000, guid: a81dc9dbbe1494946b7cb4d1a8c13516, type: 2}
   _testTutorialConfig: {fileID: 11400000, guid: 98912038756ac58448e21a84ef10a970,
     type: 2}
   _tutorialConfigChannel: {fileID: 11400000, guid: 0a8b2f345eaf6954bb0fa3ea8a0d3891,
